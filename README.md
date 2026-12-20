@@ -19,6 +19,12 @@
   <a href="#进阶参考">进阶参考</a>
 </p>
 
+**Prepare research code for peer review.** Explicitly invoke `/paper-code` on a script, notebook or repository. Start with a read-only audit, then choose whether to refactor. The verification report distinguishes comparisons that ran from checks that still need data or an environment.
+
+> /paper-code 先只读检查这个 notebook，找出决定样本筛选和随机种子的单元格，并说明重跑需要哪些文件。
+
+> /paper-code Audit this notebook without editing it. Identify the cells that filter observations or set random seeds, and list the inputs needed to reproduce the results.
+
 ## 这是什么
 
 **paper-code 是面向 AI Agent 的科研代码整理 Skill**。给它一份分析脚本、一个 notebook 或一个研究仓库；它先写出能核对的计算链，再按最小必要编辑消除阅读障碍，并比较整理前后的行为，把结果整理为改动说明、验证记录和待确认清单。

@@ -5,25 +5,18 @@
   <a href="./skills/paper-code/SKILL.md"><img alt="Agent Skill" src="https://img.shields.io/badge/agent%20skill-4%20markdown%20files-0F766E?style=flat-square" /></a>
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-0F766E?style=flat-square" /></a>
 
-  点名才动手。把科研代码交给 Agent，它整理成同行能读懂、能核查的实现，并核对计算行为没有变。
+  用 /paper-code 审查科研脚本或 Notebook，整理代码，并记录哪些结果已经复核。
 
   <sub><strong>简体中文</strong> · <a href="README.en.md">English</a></sub>
 </div>
 
 <p align="center">
   <a href="#这是什么">这是什么</a> ·
-  <a href="#能做什么">能做什么</a> ·
   <a href="#开始使用">开始使用</a> ·
+  <a href="#能做什么">能做什么</a> ·
   <a href="#你会得到什么">你会得到什么</a> ·
   <a href="#使用边界">使用边界</a> ·
-  <a href="#进阶参考">进阶参考</a>
-</p>
-
-**Prepare research code for peer review.** Explicitly invoke `/paper-code` on a script, notebook or repository. Start with a read-only audit, then choose whether to refactor. The verification report distinguishes comparisons that ran from checks that still need data or an environment.
-
-> /paper-code 先只读检查这个 notebook，找出决定样本筛选和随机种子的单元格，并说明重跑需要哪些文件。
-
-> /paper-code Audit this notebook without editing it. Identify the cells that filter observations or set random seeds, and list the inputs needed to reproduce the results.
+  <a href="#进阶参考">进阶参考</a></p>
 
 ## 这是什么
 
@@ -41,12 +34,24 @@
 
 如果你要的是改算法、换统计库、向量化或修正研究错误，请把它作为独立任务提出；paper-code 的润色不夹带方法变更。普通的“提高可读性”请求也不会启用它。
 
-### 已核查的事实
+## 开始使用
 
-- 包内只有 4 个 Markdown 文件：主规则 79 行，加三份按需加载的参考。
-- 合成配对观测夹具上 5 个差分测试通过，其中有限输入空间枚举 4,369 组数据。
-- 31 个静态场景由独立审阅者完整读 Skill 后走读判定。
-- 未测：token / 延迟基准、人类理解度实验、真实研究仓库端到端、跨宿主自动调用表现。
+### Agent Skill
+
+把下面这句话发给 Codex、Claude Code、Cursor、Qoder 或 ZCode 等 Agent：
+
+```text
+帮我安装这个 Skill：https://github.com/Rimagination/paper-code
+```
+
+安装后重启会话，或在支持的宿主中运行 `/skills reload`。附上一个 Notebook，先做只读审查。
+
+```text
+/paper-code 只读检查这个 Notebook，不运行代码，不改文件。
+找出决定样本筛选和随机种子的单元格，列出重跑需要的数据和依赖。
+```
+
+对照原文件检查报告能否定位到具体单元格，缺少的输入是否列清。只读审查不能证明数值结果一致。
 
 ## 能做什么
 
@@ -60,23 +65,16 @@
 
 每个阅读障碍停在第一个足以解决它的动作上：不妨碍理解就不改，清晰循环不压成一行，简单脚本不建包架构。
 
-## 开始使用
-
-### Agent Skill
-
-把下面这句话发给 Codex、Claude Code、Cursor、Qoder 或 ZCode 等 Agent：
+### 两个后续任务
 
 ```text
-帮我安装这个 Skill：https://github.com/Rimagination/paper-code
+/paper-code 整理这份分析脚本。先建基线，保持统计方法与随机种子不变，
+用相同数据比较输出，说明哪些结果尚未验证。
 ```
-
-安装后重启会话或执行 `/skills reload`，然后点名调用，例如：
 
 ```text
-/paper-code 整理这份分析脚本：先建基线，再改，最后告诉我验证了什么。
+/paper-code 为这个目录准备复现材料。写清运行顺序、所需输入和验证状态，不发布、不上传。
 ```
-
-只想审查时说“用 paper-code 只读审查这份代码”，它不会改任何文件。
 
 ## 你会得到什么
 
@@ -96,6 +94,13 @@
 - 有限回归不是任意输入上的等价证明；不给“可直接投稿”认证。
 - 不自动提交、推送、发布或上传；许可证、署名与 AI 使用声明由作者决定。
 - 未指定期刊时只做通用可复现性检查；指定期刊也需当场核实其当前规则。
+
+### 已核查的事实
+
+- 包内只有 4 个 Markdown 文件：主规则 79 行，加三份按需加载的参考。
+- 合成配对观测夹具上 5 个差分测试通过，其中有限输入空间枚举 4,369 组数据。
+- 31 个静态场景由独立审阅者完整读 Skill 后走读判定。
+- 未测：token / 延迟基准、人类理解度实验、真实研究仓库端到端、跨宿主自动调用表现。
 
 ## 进阶参考
 

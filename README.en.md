@@ -5,15 +5,15 @@
   <a href="./skills/paper-code/SKILL.md"><img alt="Agent Skill" src="https://img.shields.io/badge/agent%20skill-4%20markdown%20files-0F766E?style=flat-square" /></a>
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-0F766E?style=flat-square" /></a>
 
-  It only moves when you name it. Hand your research code to the agent: it comes back readable and checkable by peers, with the computed behaviour verified unchanged.
+  Use /paper-code to review a research script or notebook, improve readability and document which results were verified.
 
   <sub><a href="README.md">简体中文</a> · <strong>English</strong></sub>
 </div>
 
 <p align="center">
   <a href="#what-is-this">What is this</a> ·
-  <a href="#what-it-does">What it does</a> ·
   <a href="#getting-started">Getting started</a> ·
+  <a href="#what-it-does">What it does</a> ·
   <a href="#what-you-get">What you get</a> ·
   <a href="#boundaries">Boundaries</a> ·
   <a href="#further-reading">Further reading</a>
@@ -35,12 +35,25 @@ It starts only on explicit invocation: `/paper-code`, your host's skill picker, 
 
 If what you want is a new algorithm, a different statistics library, vectorization or a fix to a research error, raise that as its own task; paper-code's polish never smuggles in method changes. An ordinary "improve readability" request does not activate it either.
 
-### Verified facts
+## Getting started
 
-- The package is exactly 4 markdown files: 79 lines of main rules plus three references loaded on demand.
-- 5 differential tests pass on a synthetic paired-observation fixture, including 4,369 enumerated datasets over a finite input space.
-- 31 static scenarios were walked through by an independent reviewer who read the whole skill.
-- Not measured: token or latency benchmarks, human-comprehension studies, end-to-end runs on real research repositories, cross-host auto-invocation behaviour.
+### Agent skill
+
+Send this sentence to Codex, Claude Code, Cursor, Qoder, ZCode or a similar agent:
+
+```text
+Install this skill for me: https://github.com/Rimagination/paper-code
+```
+
+Restart the session after installation, or use `/skills reload` if your host supports it. Attach a notebook and try a read-only review first.
+
+```text
+/paper-code Audit this notebook without running it or changing files.
+Find the cells that filter observations or set random seeds.
+List the inputs and packages I would need for a rerun.
+```
+
+Check that the report points to the relevant cells and names any missing inputs. A read-only review cannot confirm numerical equivalence.
 
 ## What it does
 
@@ -54,23 +67,17 @@ If what you want is a new algorithm, a different statistics library, vectorizati
 
 Each reading obstacle stops at the first action that solves it: if nothing blocks understanding, nothing changes; a clear loop is not compressed into one line; a simple script does not grow a package architecture.
 
-## Getting started
-
-### Agent skill
-
-Send this sentence to Codex, Claude Code, Cursor, Qoder, ZCode or a similar agent:
+### Two follow-up tasks
 
 ```text
-Install this skill for me: https://github.com/Rimagination/paper-code
+/paper-code Tidy this analysis script. Capture the baseline first, keep the method
+and random seed fixed, and compare the outputs on the same data. Report any gaps.
 ```
-
-After installing, restart the session or run `/skills reload`, then invoke it by name, for example:
 
 ```text
-/paper-code tidy this analysis script: baseline first, then edit, then tell me what you verified.
+/paper-code Prepare this folder for reproduction. Include the run order,
+required inputs and verification status. Do not publish or upload anything.
 ```
-
-For a review only, say "use paper-code to audit this code read-only" and it will not touch a file.
 
 ## What you get
 
@@ -90,6 +97,13 @@ For a review only, say "use paper-code to audit this code read-only" and it will
 - A finite regression is not equivalence over arbitrary inputs; you get no "ready to submit" certificate.
 - No automatic commit, push, publish or upload; licensing, attribution and AI-use disclosure remain the authors' decisions.
 - Without a named journal it applies generic reproducibility checks only; with one, its current rules still need verifying at that moment.
+
+### Verified facts
+
+- The package is exactly 4 markdown files: 79 lines of main rules plus three references loaded on demand.
+- 5 differential tests pass on a synthetic paired-observation fixture, including 4,369 enumerated datasets over a finite input space.
+- 31 static scenarios were walked through by an independent reviewer who read the whole skill.
+- Not measured: token or latency benchmarks, human-comprehension studies, end-to-end runs on real research repositories, cross-host auto-invocation behaviour.
 
 ## Further reading
 
